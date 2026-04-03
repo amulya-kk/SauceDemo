@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import { LoginPage} from '../Page/LoginPage';
 import { AddToCartPage } from '../Page/AddToCartPage';
-//import { CheckoutPage } from '../Page/CheckoutPage';   
+import { CheckoutPage } from '../Page/CheckoutPage';   
 
 test ("Checkout",async ({page})=>{
     await page.goto("https://www.saucedemo.com/");
@@ -21,11 +21,14 @@ test ("Checkout",async ({page})=>{
 
     await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-one.html");
 
-    await page.locator("#first-name").fill("John");
-    await page.locator("#last-name").fill("Doe");
-    await page.locator("#postal-code").fill("12345");   
+    const checkoutPage = new CheckoutPage(page);
+    await checkoutPage.FillCheckoutInformation("John","Doe","12345");
 
-    await page.locator("#continue").click();
+    // await page.locator("#first-name").fill("John");
+    // await page.locator("#last-name").fill("Doe");
+    // await page.locator("#postal-code").fill("12345");   
+
+    // await page.locator("#continue").click();
 
     await expect(page).toHaveURL("https://www.saucedemo.com/checkout-step-two.html");
 });
